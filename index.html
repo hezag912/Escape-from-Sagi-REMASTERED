@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escape from Sági REMASTERED</title>
+<meta name="description" content="Kosárlabda, letört táblavilágítás, dühös osztályfőnök. Belső nézetes 3D-s iskolai horrorjáték böngészőben, gépen és telefonon.">
+<meta name="theme-color" content="#050404">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sági">
+<meta property="og:title" content="Escape from Sági REMASTERED">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Belső nézetes iskolai horrorjáték böngészőben.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="A játék 3D nézete"></canvas>
+
+<div id="slats" hidden></div>
+<div id="keyh" hidden><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#050403" fill-rule="evenodd" d="M-200-200H400V400H-200ZM71 55A19 19 0 1 1 89 55L97 88H63Z"/><path fill="none" stroke="#b08a4a" stroke-width="1.2" d="M71 55A19 19 0 1 1 89 55L97 88H63Z"/></svg></div>
+<div id="lids" hidden></div><div id="danger"></div><div id="vig"></div>
+<div class="bar t"></div><div class="bar b"></div>
+<div id="hud" hidden>
+  <div id="goal"></div><div id="hint"></div><div id="dot"></div>
+  <div id="stress" hidden><span></span><div><i></i><u></u></div></div>
+  <div id="tb" hidden><button id="bCr" class="ghost"><svg viewBox="0 0 24 24"><circle cx="19" cy="9" r="2.4"/><path d="M16 12 8 13 3 18M8 13l5 5h6"/></svg>Kúszás</button><button id="bCam" class="ghost"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 11 7-4v10l-7-4"/></svg>Kamera</button><button id="bPh" class="ghost"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Telefon</button></div>
+  <div id="doorbar" hidden><span>Feszíted az ajtót…</span><div><i></i></div></div>
+  <div id="stick" hidden><i></i></div>
+</div>
+<button id="beat" hidden aria-label="Pattintás">E<i></i><span></span></button>
+<button id="act" hidden></button>
+<div id="sub" aria-live="polite"></div>
+<div id="card" hidden><h2></h2><p></p></div>
+<button id="skip" class="ghost" hidden>Kihagyás</button>
+<button id="bPause" class="ghost" hidden aria-label="Szünet"></button>
+<div id="fade"></div>
+
+<div id="rot" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="8" width="34" height="58" rx="6"/><rect x="34" y="58" width="58" height="34" rx="6" stroke="#ff4a36"/><path d="M60 18c14 2 22 11 23 24m-8-7 8 8 7-9"/></svg><p>Fektesd el a telefont!</p><span>Így fér ki kényelmesen minden.</span><button id="rotgo" class="ghost">Inkább állítva játszom</button></div>
+<section class="screen" id="menu">
+  <h1><span>Escape from</span><strong>Sági</strong><em>REMASTERED</em></h1>
+  <form id="start">
+    <label for="pname">Hogy hívnak?</label>
+    <input id="pname" maxlength="14" autocomplete="off" placeholder="A neved">
+    <button id="go" disabled>Betöltés…</button>
+    <button id="day2b" class="ghost">Ugrás a második napra</button>
+  </form>
+  <div class="row"><button class="ghost" id="opts">Beállítások</button><button class="ghost" id="full">Teljes képernyő</button></div>
+  <p class="keys" id="help">W A S D: mozgás. Egér: nézelődés. E: használat, labda.<br>C: kúszás. Bal klikk: telefon. Q vagy görgő: másik kamera. Esc: szünet.</p>
+  <p class="keys" id="ios" hidden>Teljes képernyőhöz: Megosztás gomb, majd „Főképernyőhöz adás".</p>
+  <p class="keys" id="mhint">Kattints bárhova, és megszólal a zene.</p>
+  <p class="keys">Demó. Minden szereplő kitalált.</p>
+  <p id="err" hidden></p>
+</section>
+<section class="screen" id="settings" hidden>
+  <h2>Beállítások</h2>
+  <div id="sets">
+    <label for="sSens">Nézelődés érzékenysége<input id="sSens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+    <label for="sVol">Hangerő<input id="sVol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <label for="sMus">Zene<input id="sMus" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+    <label for="sDif">Nehézség<select id="sDif"><option value="0">Könnyű</option><option value="1" selected>Normál</option><option value="2">Rémálom</option></select></label>
+  </div>
+  <button id="sback">Vissza</button>
+</section>
+<section class="screen" id="pause" hidden>
+  <h2>Szünet</h2><p>Sági megvár.</p>
+  <div class="row"><button id="resume">Folytatás</button><button id="pmenu" class="ghost">Főmenü</button></div>
+</section>
+<section class="screen" id="end" hidden>
+  <h2 id="endt"></h2><p id="endp"></p>
+  <div class="row"><button id="again">Újra innen</button><button id="emenu" class="ghost">Vissza a főmenübe</button></div>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
