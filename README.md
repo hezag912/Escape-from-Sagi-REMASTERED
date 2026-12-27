@@ -1,42 +1,29 @@
-# Escape from Sági REMASTERED
+# Szemed a pályán, játsszunk vasutat!
 
-Belső nézetes 3D-s iskolai horrorjáték, böngészőben fut. Telepíteni és fordítani semmit sem kell.
+Stratégiai vasutas társasjáték Magyarország vasúttérképén, 2–6 játékosnak.
+Ötlet és szabályok: Sebestyénné Fehérvári Márta.
 
-![Főmenü](icons/kepernyokep.jpg)
+- Egyszerű és összetett (gazdasági) nehézségi fokozat
+- Gépi ellenfelek, egy gépen felváltva is játszható
+- Többjátékos mód kóddal (a hiányzó helyekre botok kerülnek)
+- Három nézet: 2D térkép, 3D térkép és 3D asztal az Escape from Sági tantermében, ahol a játékosok és a botok körbeülik a játéktáblát
+- Követő kamera: ráközelít a lehetséges lépésekre és a mozgó vonatokra
+- Valósághű magyar mozdonyok (Szili, Szergej, Nohab…) 2D-ben és 3D-ben is
+- Saját avatar: bőrszín, frizura, hajszín, sapka (forgalmista, kalauz, baseball), szemüveg
+- Beállítások: nézet, téma, térképstílus, ikonok, színek, tempó
 
-## Kitétel az internetre (GitHub Pages)
+Az egész játék egyetlen fájl (`index.html`), nem kell hozzá szerver vagy telepítés. A 3D nézetek a [three.js](https://threejs.org) könyvtárat töltik be a netről, ezért azokhoz internetkapcsolat kell; a 2D nézet anélkül is megy.
 
-1. A GitHubon jobb felül **+**, majd **New repository**. Adj nevet, például `escape-from-sagi`, legyen **Public**, és **Create repository**.
-2. Az új oldalon kattints az **uploading an existing file** linkre.
-3. Csomagold ki a zipet, nyisd meg a mappát, és húzd be a **teljes tartalmát** (az `index.html` legyen legfelül, ne egy almappában). Alul **Commit changes**.
-4. **Settings**, bal oldalt **Pages**, a *Branch* legyen `main` és `/ (root)`, majd **Save**.
-5. Egy-két perc múlva ezen a címen játszható: `https://FELHASZNALONEV.github.io/escape-from-sagi/`
+## Futtatás a saját gépen
 
-## Telefonon
+Kattints duplán az `index.html` fájlra, és megnyílik a böngészőben.
 
-Fektetve az igazi. iPhone-on Safariban: **Megosztás**, majd **Főképernyőhöz adás**. Onnan indítva teljes képernyős. Androidon indításkor magától teljes képernyőre vált.
+## Többjátékos mód
 
-## Irányítás
+A házigazda a **Többjátékos → Szoba létrehozása** gombbal kap egy 5 betűs kódot.
+A többiek ugyanezt az oldalt nyitják meg, és a **Csatlakozás kóddal** mezőbe beírják a kódot.
 
-| | Gépen | Telefonon |
-|---|---|---|
-| Mozgás | W A S D | bal hüvelykujj |
-| Nézelődés | egér | jobb hüvelykujj |
-| Használat, labda | E | nagy gomb jobb lent, illetve a gyűrű |
-| Kúszás | C | Kúszás gomb |
-| Telefon | bal klikk | Telefon gomb |
-| Másik kamera | Q, görgő, 1-4 | Kamera gomb |
-| Átvezető kihagyása | Enter | Kihagyás |
-| Szünet | Esc | szünet gomb |
-
-## Fájlok
-
-- `index.html`: az oldal váza és a menük
-- `css/style.css`: megjelenés, a telefonos elrendezés is
-- `js/game.js`: a teljes játék. A nehézség a fájl elején, a `CFG` és a `DIFF` sorban hangolható, Sági járőrözése az `AWAY` és a `PT` sorban.
-- `vendor/`: three.js r128 (MIT licenc)
-- `fonts/`: Cabin, Cabin Sketch, Caveat, Metal Mania (SIL Open Font License)
-
-Kipróbálás a saját gépen: nyisd meg az `index.html` fájlt a böngészőben.
-
-Minden szereplő kitalált.
+A gépek közvetlenül kapcsolódnak egymáshoz (WebRTC, [PeerJS](https://peerjs.com)). Ehhez a PeerJS ingyenes nyilvános közvetítő szerverét használja a játék, ezért:
+- internetkapcsolat kell hozzá;
+- néhány céges vagy iskolai wifi tiltja az ilyen kapcsolatot – ilyenkor mobilnettel általában megy;
+- a játék a házigazda böngészőjében fut: ha ő bezárja az oldalt, a parti véget ér.
